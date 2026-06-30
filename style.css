@@ -1,0 +1,530 @@
+/* ==========================
+   GOOGLE FONT
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Orbitron',sans-serif;
+    background:#050816;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:#fff;
+}
+
+/* ==========================
+   ANIMATED BACKGROUND
+========================== */
+
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at top left,#00f5ff33,transparent 35%),
+    radial-gradient(circle at bottom right,#ff00ff33,transparent 35%),
+    linear-gradient(135deg,#02030d,#09091d,#120028);
+    z-index:-2;
+}
+
+.background::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image:
+    linear-gradient(#00f5ff18 1px,transparent 1px),
+    linear-gradient(90deg,#00f5ff18 1px,transparent 1px);
+    background-size:40px 40px;
+    animation:gridMove 20s linear infinite;
+}
+
+@keyframes gridMove{
+
+0%{
+transform:translateY(0);
+}
+
+100%{
+transform:translateY(40px);
+}
+
+}
+
+/* ==========================
+   PLAYER
+========================== */
+
+.player{
+
+width:390px;
+
+padding:30px;
+
+border-radius:25px;
+
+background:rgba(10,15,40,.55);
+
+backdrop-filter:blur(20px);
+
+border:2px solid #00f5ff66;
+
+box-shadow:
+0 0 20px #00f5ff55,
+0 0 60px #ff00ff22;
+
+}
+
+/* ==========================
+   LOGO
+========================== */
+
+.logo{
+
+text-align:center;
+
+font-size:30px;
+
+font-weight:bold;
+
+margin-bottom:25px;
+
+letter-spacing:2px;
+
+}
+
+.logo span{
+
+color:#00f5ff;
+
+text-shadow:0 0 15px #00f5ff;
+
+}
+
+/* ==========================
+   ALBUM
+========================== */
+
+.album{
+
+display:flex;
+
+justify-content:center;
+
+margin-bottom:20px;
+
+}
+
+.disc{
+
+position:relative;
+
+width:240px;
+
+height:240px;
+
+border-radius:50%;
+
+padding:10px;
+
+background:
+linear-gradient(135deg,#00f5ff,#7b2ff7,#ff00ff);
+
+animation:spin 12s linear infinite;
+
+box-shadow:
+0 0 20px #00f5ff,
+0 0 45px #ff00ff;
+
+}
+
+.disc img{
+
+width:100%;
+
+height:100%;
+
+border-radius:50%;
+
+object-fit:cover;
+
+}
+
+.center-dot{
+
+position:absolute;
+
+top:50%;
+
+left:50%;
+
+transform:translate(-50%,-50%);
+
+width:24px;
+
+height:24px;
+
+background:white;
+
+border-radius:50%;
+
+border:5px solid black;
+
+}
+
+@keyframes spin{
+
+from{
+transform:rotate(0deg);
+}
+
+to{
+transform:rotate(360deg);
+}
+
+}
+
+/* ==========================
+   SONG INFO
+========================== */
+
+.song-info{
+
+text-align:center;
+
+margin:20px 0;
+
+}
+
+.song-info h2{
+
+font-size:24px;
+
+margin-bottom:10px;
+
+color:#00f5ff;
+
+text-shadow:0 0 10px cyan;
+
+}
+
+.song-info p{
+
+color:#bbb;
+
+font-size:15px;
+
+}
+
+/* ==========================
+   EQUALIZER
+========================== */
+
+.equalizer{
+
+display:flex;
+
+justify-content:center;
+
+gap:6px;
+
+margin:20px 0;
+
+}
+
+.equalizer span{
+
+width:6px;
+
+height:30px;
+
+border-radius:10px;
+
+background:#00f5ff;
+
+animation:equalizer 1s infinite;
+
+}
+
+.equalizer span:nth-child(2){
+
+animation-delay:.2s;
+
+}
+
+.equalizer span:nth-child(3){
+
+animation-delay:.4s;
+
+}
+
+.equalizer span:nth-child(4){
+
+animation-delay:.6s;
+
+}
+
+.equalizer span:nth-child(5){
+
+animation-delay:.8s;
+
+}
+
+@keyframes equalizer{
+
+0%,100%{
+
+height:15px;
+
+}
+
+50%{
+
+height:45px;
+
+}
+
+}
+
+/* ==========================
+   PROGRESS
+========================== */
+
+.progress-area{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+margin-top:15px;
+
+}
+
+#progress{
+
+flex:1;
+
+cursor:pointer;
+
+accent-color:#00f5ff;
+
+}
+
+/* ==========================
+   CONTROLS
+========================== */
+
+.controls{
+
+display:flex;
+
+justify-content:space-between;
+
+margin:30px 0;
+
+}
+
+.controls button{
+
+width:60px;
+
+height:60px;
+
+border:none;
+
+border-radius:50%;
+
+background:#111827;
+
+color:#00f5ff;
+
+font-size:20px;
+
+cursor:pointer;
+
+transition:.35s;
+
+box-shadow:0 0 15px #00f5ff66;
+
+}
+
+.controls button:hover{
+
+background:#00f5ff;
+
+color:black;
+
+transform:translateY(-5px) scale(1.1);
+
+box-shadow:
+0 0 20px cyan,
+0 0 40px cyan;
+
+}
+
+#play{
+
+width:75px;
+
+height:75px;
+
+font-size:26px;
+
+background:#00f5ff;
+
+color:black;
+
+}
+
+/* ==========================
+   VOLUME
+========================== */
+
+.volume{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+margin-bottom:25px;
+
+}
+
+.volume i{
+
+color:#00f5ff;
+
+}
+
+#volume{
+
+flex:1;
+
+accent-color:#ff00ff;
+
+}
+
+/* ==========================
+   PLAYLIST
+========================== */
+
+.playlist-title{
+
+font-size:18px;
+
+margin-bottom:15px;
+
+color:#00f5ff;
+
+}
+
+#playlist{
+
+list-style:none;
+
+max-height:180px;
+
+overflow-y:auto;
+
+}
+
+#playlist li{
+
+padding:12px;
+
+margin-bottom:10px;
+
+background:#111827;
+
+border-radius:10px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+#playlist li:hover{
+
+background:#00f5ff;
+
+color:black;
+
+}
+
+.active{
+
+background:#ff00ff !important;
+
+color:white;
+
+}
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+::-webkit-scrollbar{
+
+width:6px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#00f5ff;
+
+border-radius:20px;
+
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:450px){
+
+.player{
+
+width:95%;
+
+padding:20px;
+
+}
+
+.disc{
+
+width:190px;
+
+height:190px;
+
+}
+
+.controls button{
+
+width:50px;
+
+height:50px;
+
+}
+
+#play{
+
+width:65px;
+
+height:65px;
+
+}
+
+}
